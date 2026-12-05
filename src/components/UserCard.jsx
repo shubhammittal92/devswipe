@@ -47,6 +47,10 @@ const UserCard = ({ user, onDecision, preview = false }) => {
     intent,
     matchScore,
     sharedSkills,
+    sharedLanguages,
+    sharedTopics,
+    codeDnaMatch,
+    github,
   } = user || {};
 
   const x = useMotionValue(0);
@@ -147,6 +151,22 @@ const UserCard = ({ user, onDecision, preview = false }) => {
           <span className="badge badge-outline badge-sm mb-2">
             {intentMeta.emoji} {intentMeta.label}
           </span>
+        )}
+
+        {github?.verified && (
+          <div className="mb-2">
+            <span className="badge badge-neutral badge-sm gap-1">
+              ✅ GitHub verified
+            </span>
+            {codeDnaMatch && (sharedLanguages?.length > 0 || sharedTopics?.length > 0) && (
+              <p className="text-xs text-success mt-1">
+                🧬 Code DNA match:{" "}
+                {[...(sharedLanguages || []), ...(sharedTopics || [])]
+                  .slice(0, 3)
+                  .join(", ")}
+              </p>
+            )}
+          </div>
         )}
 
         <p className="text-sm text-base-content/80 line-clamp-2 min-h-[2.5rem]">
