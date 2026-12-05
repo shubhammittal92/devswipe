@@ -16,6 +16,15 @@ connections, incoming requests, and chat history.
 
 ---
 
+## Screenshots
+
+| | |
+|:--:|:--:|
+| **Swipe feed** | **Real-time chat** |
+| ![Swipe feed](screenshots/feed.png) | ![Real-time chat](screenshots/chat.png) |
+| **Connection requests** | **Connections** |
+| ![Connection requests](screenshots/requests.png) | ![Connections](screenshots/connections.png) |
+
 ## Features
 
 - **Swipe to connect** — draggable Tinder-style cards with LIKE/NOPE overlays,
