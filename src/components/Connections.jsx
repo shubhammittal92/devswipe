@@ -58,8 +58,19 @@ const filteredConnections = connections.filter(connection => {
           <p>No connections match your search</p>
         ) : (
           filteredConnections.map((connection) => {
-            const { _id, firstName, lastName, photoUrl, age, gender, about, skills } =
-              connection;
+            const {
+              _id,
+              firstName,
+              lastName,
+              photoUrl,
+              age,
+              gender,
+              about,
+              skills,
+              headline,
+              company,
+              role,
+            } = connection;
 
             return (
               <div
@@ -77,7 +88,21 @@ const filteredConnections = connections.filter(connection => {
                   <h2 className="font-bold text-xl">
                     {firstName + " " + lastName}
                   </h2>
-                  {age && gender && <p>{age + ", " + gender}</p>}
+                  {headline ? (
+                    <p className="text-sm text-base-content/70">{headline}</p>
+                  ) : (
+                    role &&
+                    company && (
+                      <p className="text-sm text-base-content/70">
+                        {role} · {company}
+                      </p>
+                    )
+                  )}
+                  {age && gender && (
+                    <p className="text-xs text-base-content/50">
+                      {age + ", " + gender}
+                    </p>
+                  )}
                   <p className="my-2">{about}</p>
                   
                   {/* Skills display */}
