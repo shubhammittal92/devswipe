@@ -1,13 +1,20 @@
 import io from "socket.io-client";
 import { BASE_URL } from "./constants";
 
-export const createSocketConnection = () => {
-  // Determine the WebSocket URL based on the environment
-  const socketUrl = location.hostname === "localhost" ? BASE_URL : "https://devtinder-4-xzbi.onrender.com";
+// Single shared socket for the whole app so presence (online/offline) and chat
+// use the same connection. Components attach/detach their own listeners with
+// socket.off(...) and must NOT disconnect this shared instance on unmount.
+let socket = null;
 
-  // Connect to the Socket.IO server
-  return io(socketUrl, {
-    path: "/api/socket.io", // Ensure this matches your backend configuration
-    transports: ["websocket"], // Use WebSocket only (optional)
-  });
+export const createSocketConnection = () => {
+  if (!socket || socket.disconnected) {
+    socket = io(BASE_URL, {
+      path: "/api/socket.io",
+      transports: ["websocket"],
+      withCredentials: true,
+    });
+  }
+  return socket;
 };
+
+export const getSocket = () => socket;

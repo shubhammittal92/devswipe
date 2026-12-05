@@ -50,12 +50,17 @@ const Login = () => {
   };
 
   return (
-    <div className="flex justify-center my-10">
-      <div className="card bg-base-300 w-96 shadow-xl">
+    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center bg-gradient-to-br from-primary/10 via-base-200 to-secondary/10 px-4">
+      <div className="card bg-base-100 w-96 shadow-2xl border border-base-300">
         <div className="card-body">
-          <h2 className="card-title justify-center">
-            {isLoginForm ? "Login" : "Sign Up"}
+          <h2 className="card-title justify-center text-2xl">
+            {isLoginForm ? "Welcome back 👋" : "Join DevSwipe 🚀"}
           </h2>
+          <p className="text-center text-base-content/60 text-sm mb-2">
+            {isLoginForm
+              ? "Login to connect with developers"
+              : "Create your developer profile"}
+          </p>
           <div>
             {!isLoginForm && (
               <>
