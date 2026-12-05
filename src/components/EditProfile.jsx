@@ -183,9 +183,12 @@ const EditProfile = ({ user }) => {
             </div>
           </div>
         </div>
-        <UserCard
-          user={{ firstName, lastName, photoUrl, age, gender, about, skills }}
-        />
+        <div className="w-80 sm:w-96">
+          <UserCard
+            user={{ firstName, lastName, photoUrl, age, gender, about, skills }}
+            preview
+          />
+        </div>
       </div>
       {showToast && (
         <div className="toast toast-top toast-center">

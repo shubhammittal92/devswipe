@@ -96,7 +96,10 @@ const filteredConnections = connections.filter(connection => {
                     </div>
                   )}
                 </div>
-                <Link to={"/chat/" + _id}>
+                <Link
+                  to={"/chat/" + _id}
+                  state={{ name: firstName + " " + (lastName || ""), photoUrl }}
+                >
                   <button className="btn btn-primary">Chat</button>
                 </Link>
               </div>
