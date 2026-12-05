@@ -54,8 +54,13 @@ const MatchModal = ({ me, match, onClose }) => {
             are both interested!
           </p>
           {intentMeta && (
-            <p className="text-sm text-base-content/50 mb-4">
+            <p className="text-sm text-base-content/50 mb-2">
               {intentMeta.emoji} {intentMeta.label}
+            </p>
+          )}
+          {match.matchReason && (
+            <p className="text-sm text-success bg-success/10 rounded-lg px-3 py-2 mb-2 leading-snug">
+              💡 {match.matchReason}
             </p>
           )}
 

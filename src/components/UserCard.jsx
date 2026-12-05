@@ -46,10 +46,8 @@ const UserCard = ({ user, onDecision, preview = false }) => {
     education,
     intent,
     matchScore,
+    matchReason,
     sharedSkills,
-    sharedLanguages,
-    sharedTopics,
-    codeDnaMatch,
     github,
   } = user || {};
 
@@ -154,19 +152,15 @@ const UserCard = ({ user, onDecision, preview = false }) => {
         )}
 
         {github?.verified && (
-          <div className="mb-2">
-            <span className="badge badge-neutral badge-sm gap-1">
-              ✅ GitHub verified
-            </span>
-            {codeDnaMatch && (sharedLanguages?.length > 0 || sharedTopics?.length > 0) && (
-              <p className="text-xs text-success mt-1">
-                🧬 Code DNA match:{" "}
-                {[...(sharedLanguages || []), ...(sharedTopics || [])]
-                  .slice(0, 3)
-                  .join(", ")}
-              </p>
-            )}
-          </div>
+          <span className="badge badge-neutral badge-sm gap-1 mb-2">
+            ✅ GitHub verified
+          </span>
+        )}
+
+        {matchReason && (
+          <p className="text-xs text-success bg-success/10 rounded-lg px-2 py-1.5 mb-2 leading-snug">
+            💡 {matchReason}
+          </p>
         )}
 
         <p className="text-sm text-base-content/80 line-clamp-2 min-h-[2.5rem]">
