@@ -9,6 +9,8 @@ import Feed from "./components/Feed";
 import Connections from "./components/Connections";
 import Requests from "./components/Requests";
 import Chat from "./components/Chat";
+import Rooms from "./components/Rooms";
+import RoomChat from "./components/RoomChat";
 import { useState, useEffect, useRef } from "react";
 import { 
   MotionConfig,
@@ -199,6 +201,8 @@ function App() {
             <Route path="/connections" element={<Connections />} />
             <Route path="/requests" element={<Requests />} />
             <Route path="/chat/:targetUserId" element={<Chat />} />
+            <Route path="/rooms" element={<Rooms />} />
+            <Route path="/rooms/:roomId" element={<RoomChat />} />
           </Route>
         </Routes>
       </BrowserRouter>

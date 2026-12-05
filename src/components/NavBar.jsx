@@ -57,6 +57,10 @@ const NavBar = () => {
               <li>
                 <Link to="/requests">Requests</Link>
               </li>
+
+              <li>
+                <Link to="/rooms">Topic Rooms</Link>
+              </li>
             
               <li>
                 <a onClick={handleLogout}>Logout</a>
